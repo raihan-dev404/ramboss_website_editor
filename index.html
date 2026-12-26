@@ -316,6 +316,77 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin-top:44px}
 .gh-logo.yt svg{width:50px;height:50px}
 .gh-small{margin-top:14px;font-size:12px;color:#5d6493}
 @media (prefers-reduced-motion:reduce){.gh-btn::after,.gh-glow,.gh-logo,.gh-logo::after,.gh-act::after{animation:none}.gh-modal.open .gh-card,.gh-modal.open .gh-act{animation-duration:.01s;animation-delay:0s}}
+/* ===== mini-games while you wait ===== */
+.gm-host:empty{display:none}
+.gm-wrap{display:none;flex-direction:column;align-items:center;margin:26px auto 4px}
+.gm-wrap.show{display:flex;animation:gmin .55s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes gmin{from{opacity:0;transform:translateY(24px) scale(.7)}to{opacity:1;transform:none}}
+.gm-jump{transform-origin:50% 100%;animation:gmjump 1.5s cubic-bezier(.35,0,.3,1) infinite}
+.gm-wrap:hover .gm-jump,.gm-wrap:focus-within .gm-jump{animation-play-state:paused}
+@keyframes gmjump{
+  0%,100%{transform:translateY(0) scale(1.07,.9)}
+  20%{transform:translateY(-8px) scale(.97,1.05)}
+  46%{transform:translateY(-24px) scale(1,1)}
+  74%{transform:translateY(-3px) scale(.98,1.03)}
+  88%{transform:translateY(0) scale(1.08,.9)}
+}
+.gm-ground{width:120px;height:10px;border-radius:50%;background:radial-gradient(closest-side,#a45cff88,transparent);margin-top:6px;animation:gmground 1.5s cubic-bezier(.35,0,.3,1) infinite}
+@keyframes gmground{0%,100%{transform:scaleX(1);opacity:.9}46%{transform:scaleX(.55);opacity:.35}}
+.gm-fab{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 20px 0 8px;border-radius:999px;border:0;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;background:linear-gradient(#0b0e22,#0b0e22) padding-box,linear-gradient(90deg,#19b5ff,#a45cff,#ff3b5c) border-box;border:2px solid transparent;box-shadow:0 0 24px #a45cff55;transition:box-shadow .2s}
+.gm-fab:hover{box-shadow:0 0 34px #19b5ff88}
+.gm-fab:active{filter:brightness(1.2)}
+.gm-fab .gi{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#19b5ff,#a45cff);display:grid;place-items:center}
+.gm-fab svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gm{position:fixed;inset:0;z-index:120;visibility:hidden;pointer-events:none;transition:visibility 0s .4s}
+.gm.open{visibility:visible;pointer-events:auto;transition:none}
+.gm-back{position:absolute;inset:0;background:#02030ad9;opacity:0;transition:opacity .35s}
+.gm.open .gm-back{opacity:1}
+.gm-sheet{position:absolute;left:50%;bottom:0;width:min(440px,100%);transform:translate(-50%,104%);transition:transform .45s cubic-bezier(.2,1,.3,1);background:linear-gradient(180deg,#12163a,#0a0c1c);border:1px solid #2a3070;border-bottom:0;border-radius:24px 24px 0 0;padding:12px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -10px 60px #a45cff33}
+.gm.open .gm-sheet{transform:translate(-50%,0)}
+@media (min-width:700px){
+  .gm-sheet{bottom:auto;top:50%;border-bottom:1px solid #2a3070;border-radius:24px;opacity:0;transform:translate(-50%,-44%) scale(.92);transition:transform .45s cubic-bezier(.2,1.2,.3,1),opacity .3s}
+  .gm.open .gm-sheet{opacity:1;transform:translate(-50%,-50%)}
+}
+.gm-top{display:flex;align-items:center;gap:8px}
+.gm-title{display:flex;align-items:center;gap:8px;flex:1;min-width:0;font-family:Orbitron,sans-serif;font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm-title i{font-style:normal;font-size:20px}
+.gm-score{font-size:12px;color:var(--mute);text-align:right;white-space:nowrap}
+.gm-score b{color:#fff;font-size:15px}
+.gm-b{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#0d1024;color:#fff;font-size:16px;cursor:pointer;transition:transform .25s,border-color .2s}
+.gm-b:hover{border-color:var(--blue)}
+#gmShuf:hover{transform:rotate(180deg)}
+#gmX:hover{transform:rotate(90deg);border-color:var(--red)}
+.gm-task{margin:10px 2px 10px;font-size:12.5px;color:var(--mute)}
+.gm-task span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+.gm-tbar{height:6px;border-radius:99px;background:#141831;overflow:hidden}
+.gm-tbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--purple),var(--red));transition:width .4s}
+.gm-tbar.ind i{width:35%;animation:gmind 1.2s ease-in-out infinite}
+@keyframes gmind{0%{transform:translateX(-100%)}100%{transform:translateX(290%)}}
+.gm-play{position:relative;width:min(100%,calc((100dvh - 190px)*6/7),420px);aspect-ratio:6/7;margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid #232a63;box-shadow:inset 0 0 40px #19b5ff10}
+.gm-play canvas{display:block;width:100%;height:100%;touch-action:none;background:#070a1c;cursor:pointer}
+.gm-play.shake{animation:gmshake .4s}
+@keyframes gmshake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.gm-ov{position:absolute;inset:0;display:grid;place-content:center;gap:8px;text-align:center;padding:16px}
+.gm-ov[hidden]{display:none}
+.gm-intro{pointer-events:none;background:linear-gradient(#05060d00,#05060d99 45%,#05060d00)}
+.gm-intro .big{font-size:46px;animation:gmfloat 2.2s ease-in-out infinite}
+@keyframes gmfloat{50%{transform:translateY(-8px) rotate(4deg)}}
+.gm-intro h4,.gm-over h4,.gm-done h4{font-family:Orbitron,sans-serif;font-size:20px}
+.gm-intro p,.gm-over p,.gm-done p{color:#aab0d8;font-size:13.5px;max-width:250px;margin:0 auto}
+.gm-intro .tap{color:#7dffc0;font-weight:700;font-size:13px;animation:gmblink 1.2s ease-in-out infinite}
+@keyframes gmblink{50%{opacity:.35}}
+.gm-over,.gm-done{background:#05060dd9;animation:gmov .4s cubic-bezier(.2,1.3,.3,1) both}
+@keyframes gmov{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.gm-over .sc{font-family:Orbitron,sans-serif;font-size:42px;font-weight:800;text-shadow:0 0 22px #19b5ff}
+.gm-over .nb{color:var(--gold,#ffd23b);font-weight:700;animation:gmblink 1s infinite}
+.gm-btns{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.gm-btns button{height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#0d1024;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;transition:transform .2s}
+.gm-btns button:hover{transform:translateY(-2px)}
+.gm-btns button.pri{border:0;background:linear-gradient(90deg,#19b5ff,#a45cff);box-shadow:0 0 18px #19b5ff55}
+.gm-done .tick{font-size:44px;animation:gmpop .6s cubic-bezier(.2,1.6,.3,1) both}
+@keyframes gmpop{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.gm-jump,.gm-ground,.gm-intro .big,.gm-intro .tap,.gm-tbar.ind i{animation:none}.gm-sheet{transition-duration:.01s}}
+
 /*ED-CSS-START*/
 /* ================= Mini Editor ================= */
 #tp-editor{overflow:hidden;display:flex;flex-direction:column;background:#06070d;--edh:#0a0c18;--edl:#161a30;--acc:var(--blue)}
@@ -797,6 +868,7 @@ html.lite .tool{transition:none}
     <div class="err" id="bg-err"></div>
     <div class="cm-busy" id="bg-busy"></div>
     <div class="bar" id="bg-barwrap" hidden><i id="bg-bar"></i></div>
+    <div id="bg-gm"></div>
     <div class="cm-result" id="bg-result" hidden>
       <div class="checker"><canvas id="bg-canvas"></canvas></div>
       <div class="sw" id="bg-sw">
@@ -864,6 +936,7 @@ html.lite .tool{transition:none}
       <div class="stagetxt" id="stageTxt">Getting ready…</div>
       <div class="sub2" id="subTxt">Keep this page open</div>
       <div class="bar"><i id="barFill"></i></div>
+      <div id="cf-gm"></div>
     </div>
 
     <div class="view" id="v-done">
@@ -3476,6 +3549,197 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&activeTool&&activeTool!=='ed
   b.addEventListener('click',async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(_){}ev=null;b.hidden=true});
   addEventListener('appinstalled',()=>{b.hidden=true});
 })();
+/* ===== mini-games while you wait (shared by every long processing screen) ===== */
+(function(){
+const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const W=360,H=420,PAL=['#19b5ff','#a45cff','#ff3b5c','#35e49a','#ffd23b'];
+const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.random()*a.length|0];
+const best={};try{Object.assign(best,JSON.parse(localStorage.getItem('rb-gm-best')||'{}'))}catch(e){}
+const saveBest=()=>{try{localStorage.setItem('rb-gm-best',JSON.stringify(best))}catch(e){}};
+const ICO='<svg viewBox="0 0 24 24"><path d="M6 11h4M8 9v4"/><circle cx="15.5" cy="10.5" r=".6"/><circle cx="17.5" cy="12.5" r=".6"/><path d="M7 5h10a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4c-1.3 0-2-.7-3-2h-4c-1 1.3-1.7 2-3 2a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4z"/></svg>';
+
+/* ---- tiny helpers for drawing ---- */
+function glow(c,col,b){c.shadowColor=col;c.shadowBlur=b}
+function txt(c,s,x,y,size,col,al){c.font='700 '+size+'px Orbitron,Inter,sans-serif';c.fillStyle=col||'#fff';c.textAlign=al||'center';c.textBaseline='middle';c.fillText(s,x,y)}
+function burst(list,x,y,col,n){for(let i=0;i<(n||10);i++){const a=Math.random()*6.28,s=rnd(40,170);list.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.5,col})}}
+function stepP(list,dt){for(let i=list.length-1;i>=0;i--){const p=list[i];p.l-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=240*dt;if(p.l<=0)list.splice(i,1)}}
+function drawP(c,list){for(const p of list){c.globalAlpha=Math.max(0,p.l*2);c.fillStyle=p.col;c.fillRect(p.x-2,p.y-2,4,4)}c.globalAlpha=1}
+function stars(){const s=[];for(let i=0;i<40;i++)s.push({x:rnd(0,W),y:rnd(0,H),z:rnd(.3,1)});return s}
+function drawBg(c,st,t,speed){c.fillStyle='#070a1c';c.fillRect(0,0,W,H);c.fillStyle='#fff';for(const s of st){s.y+=speed*s.z*.016;if(s.y>H)s.y=0;c.globalAlpha=.25+s.z*.5;c.fillRect(s.x,s.y,s.z*2,s.z*2)}c.globalAlpha=1}
+
+/* ================= GAME 1: Pop it ================= */
+function Pop(api){
+  let t=0,score=0,lives=3,spawn=0,orbs=[],fx=[],st=stars(),combo=0;
+  return{name:'Pop It',emoji:'🎯',hint:'Tap the glowing orbs before they vanish!',
+  update(dt){t+=dt;st.forEach(s=>{});spawn-=dt;
+    if(spawn<=0){spawn=Math.max(.35,.95-t*.012);orbs.push({x:rnd(40,W-40),y:rnd(60,H-40),r:0,max:rnd(26,38),life:Math.max(1.1,2.2-t*.02),age:0,col:pick(PAL)})}
+    for(let i=orbs.length-1;i>=0;i--){const o=orbs[i];o.age+=dt;o.r=Math.min(o.max,o.age*140);
+      if(o.age>=o.life){orbs.splice(i,1);lives--;combo=0;api.shake();if(lives<=0)api.over(score)}}
+    stepP(fx,dt)},
+  draw(c){drawBg(c,st,t,10);
+    for(const o of orbs){const k=1-o.age/o.life,rr=o.r;
+      c.save();glow(c,o.col,18);c.fillStyle=o.col+'55';c.beginPath();c.arc(o.x,o.y,rr,0,6.28);c.fill();
+      c.lineWidth=3;c.strokeStyle=o.col;c.stroke();
+      c.lineWidth=3;c.strokeStyle='#fff';c.beginPath();c.arc(o.x,o.y,rr+6,-1.57,-1.57+6.28*k);c.stroke();c.restore()}
+    drawP(c,fx);
+    txt(c,'♥'.repeat(Math.max(0,lives)),W-14,22,18,'#ff3b5c','right');
+    if(combo>2)txt(c,'x'+combo+' combo',16,22,13,'#ffd23b','left')},
+  pointer(x,y,type){if(type!=='down')return;
+    for(let i=orbs.length-1;i>=0;i--){const o=orbs[i];if(Math.hypot(o.x-x,o.y-y)<=o.r+14){burst(fx,o.x,o.y,o.col,12);orbs.splice(i,1);combo++;score+=1+(combo>4?1:0);api.score(score);return}}}}}
+
+/* ================= GAME 2: Dodge ================= */
+function Dodge(api){
+  let t=0,score=0,px=W/2,tx=W/2,rocks=[],fx=[],st=stars(),sp=0,alive=true,keys={};
+  return{name:'Space Dodge',emoji:'🚀',hint:'Drag (or use ← →) to dodge the rocks!',
+  update(dt){t+=dt;score=Math.floor(t*3);api.score(score);
+    if(keys.ArrowLeft||keys.a)tx-=330*dt;if(keys.ArrowRight||keys.d)tx+=330*dt;
+    tx=Math.max(20,Math.min(W-20,tx));px+=(tx-px)*Math.min(1,dt*16);
+    sp-=dt;if(sp<=0){sp=Math.max(.28,.8-t*.012);rocks.push({x:rnd(16,W-16),y:-30,r:rnd(12,24),v:rnd(120,190)+t*3,a:0,w:rnd(-2,2),col:pick(['#ff3b5c','#ff8a3b','#a45cff'])})}
+    for(let i=rocks.length-1;i>=0;i--){const r=rocks[i];r.y+=r.v*dt;r.a+=r.w*dt;
+      if(Math.hypot(r.x-px,r.y-(H-60))<r.r+12){burst(fx,px,H-60,'#19b5ff',24);api.over(score);return}
+      if(r.y>H+40)rocks.splice(i,1)}
+    stepP(fx,dt)},
+  draw(c){drawBg(c,st,t,140+t*2);
+    for(const r of rocks){c.save();c.translate(r.x,r.y);c.rotate(r.a);glow(c,r.col,14);c.fillStyle=r.col+'44';c.strokeStyle=r.col;c.lineWidth=3;c.beginPath();for(let i=0;i<7;i++){const a=i/7*6.28,d=r.r*(i%2?.8:1.05);c.lineTo(Math.cos(a)*d,Math.sin(a)*d)}c.closePath();c.fill();c.stroke();c.restore()}
+    c.save();c.translate(px,H-60);glow(c,'#19b5ff',20);c.fillStyle='#19b5ff';c.beginPath();c.moveTo(0,-16);c.lineTo(12,12);c.lineTo(0,6);c.lineTo(-12,12);c.closePath();c.fill();
+    c.fillStyle='#ffd23b';c.beginPath();c.moveTo(-4,10);c.lineTo(0,16+Math.random()*8);c.lineTo(4,10);c.fill();c.restore();
+    drawP(c,fx);txt(c,score,16,22,16,'#fff','left')},
+  pointer(x){tx=x},key(k,d){keys[k]=d}}}
+
+/* ================= GAME 3: Flappy Bit ================= */
+function Flap(api){
+  let t=0,score=0,y=H/2,vy=0,pipes=[],nx=0,fx=[],st=stars(),dead=false;
+  const gap=130,PX=90;
+  function flap(){vy=-290;burst(fx,PX-8,y+8,'#35e49a',4)}
+  return{name:'Flappy Bit',emoji:'🐦',hint:'Tap to flap through the gaps!',
+  update(dt){t+=dt;vy+=820*dt;y+=vy*dt;nx-=dt;
+    if(nx<=0){nx=1.5;pipes.push({x:W+30,g:rnd(120,H-120),s:false})}
+    for(let i=pipes.length-1;i>=0;i--){const p=pipes[i];p.x-=(110+Math.min(60,t*2))*dt;
+      if(!p.s&&p.x<PX){p.s=true;score++;api.score(score)}
+      if(PX+11>p.x-26&&PX-11<p.x+26&&(y-11<p.g-gap/2||y+11>p.g+gap/2)){api.over(score);return}
+      if(p.x<-40)pipes.splice(i,1)}
+    if(y>H-10||y<-20){api.over(score);return}
+    stepP(fx,dt)},
+  draw(c){drawBg(c,st,t,40);
+    for(const p of pipes){c.save();glow(c,'#35e49a',12);c.fillStyle='#35e49a33';c.strokeStyle='#35e49a';c.lineWidth=3;
+      c.fillRect(p.x-26,-4,52,p.g-gap/2+4);c.strokeRect(p.x-26,-4,52,p.g-gap/2+4);
+      c.fillRect(p.x-26,p.g+gap/2,52,H);c.strokeRect(p.x-26,p.g+gap/2,52,H+4);c.restore()}
+    c.save();c.translate(PX,y);c.rotate(Math.max(-.5,Math.min(1,vy/500)));glow(c,'#ffd23b',16);c.fillStyle='#ffd23b';c.beginPath();c.arc(0,0,12,0,6.28);c.fill();
+    c.fillStyle='#070a1c';c.beginPath();c.arc(5,-3,3,0,6.28);c.fill();c.fillStyle='#ff3b5c';c.beginPath();c.moveTo(10,1);c.lineTo(19,4);c.lineTo(10,7);c.fill();c.restore();
+    drawP(c,fx);txt(c,score,W/2,36,30,'#fff')},
+  pointer(x,y2,type){if(type==='down')flap()},key(k,d){if(d&&(k===' '||k==='ArrowUp'))flap()}}}
+
+/* ================= GAME 4: Memory ================= */
+function Memory(api){
+  const E=['⚡','🎬','🔥','🎧','💎','🚀'],cols=3,rows=4,cw=92,ch=82,gx=(W-cols*cw)/(cols+1),gy=(H-60-rows*ch)/(rows+1);
+  let cards=[...E,...E].sort(()=>Math.random()-.5).map((e,i)=>({e,f:0,t:0,m:false,i})),open=[],moves=0,lock=0,t=0,fx=[],st=stars(),done=false;
+  const pos=i=>({x:gx+(i%cols)*(cw+gx),y:50+gy+(i/cols|0)*(ch+gy)});
+  return{name:'Memory Flip',emoji:'🧠',hint:'Find all the matching pairs!',
+  update(dt){t+=dt;for(const c of cards)c.f+=((c.t||c.m?1:0)-c.f)*Math.min(1,dt*12);
+    if(lock>0){lock-=dt;if(lock<=0){open.forEach(c=>c.t=0);open=[]}}
+    stepP(fx,dt);
+    if(!done&&cards.every(c=>c.m)){done=true;setTimeout(()=>api.over(Math.max(0,60-moves*3),'Cleared in '+moves+' moves!'),600)}},
+  draw(c){drawBg(c,st,t,6);
+    txt(c,'Moves: '+moves,W/2,26,16,'#fff');
+    for(const k of cards){const p=pos(k.i),sx=Math.abs(Math.cos(k.f*Math.PI)),face=k.f>.5;
+      c.save();c.translate(p.x+cw/2,p.y+ch/2);c.scale(Math.max(.02,sx),1);
+      glow(c,k.m?'#35e49a':'#a45cff',k.m?18:8);
+      c.fillStyle=face?'#141a44':'#1b1148';c.strokeStyle=k.m?'#35e49a':face?'#19b5ff':'#a45cff';c.lineWidth=3;
+      c.beginPath();c.roundRect(-cw/2,-ch/2,cw,ch,14);c.fill();c.stroke();c.shadowBlur=0;
+      if(face){c.font='36px serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff';c.fillText(k.e,0,3)}
+      else txt(c,'?',0,2,26,'#a45cff88');
+      c.restore()}
+    drawP(c,fx)},
+  pointer(x,y,type){if(type!=='down'||lock>0)return;
+    for(const k of cards){const p=pos(k.i);if(x>p.x&&x<p.x+cw&&y>p.y&&y<p.y+ch&&!k.t&&!k.m){k.t=1;open.push(k);
+      if(open.length===2){moves++;api.score(moves);
+        if(open[0].e===open[1].e){open.forEach(o=>{o.m=true;o.t=0;burst(fx,pos(o.i).x+cw/2,pos(o.i).y+ch/2,'#35e49a',12)});open=[]}
+        else lock=.8}
+      break}}}}}
+
+const GAMES=[Pop,Dodge,Flap,Memory];
+let root,cv,cx,cur=null,curCls=null,raf=0,last=0,state='idle',lastIdx=-1,score=0,ctl=null,poll=0;
+const $q=s=>root.querySelector(s);
+
+function build(){
+  root=document.createElement('div');root.className='gm';root.setAttribute('role','dialog');root.setAttribute('aria-label','Mini-game');
+  root.innerHTML='<div class="gm-back"></div><div class="gm-sheet"><div class="gm-top"><div class="gm-title"><i id="gmEm"></i><span id="gmNm"></span></div><div class="gm-score">Score <b id="gmSc">0</b></div><button class="gm-b" id="gmShuf" title="Another game" aria-label="Another game">⇄</button><button class="gm-b" id="gmX" title="Close" aria-label="Close">✕</button></div>'+
+  '<div class="gm-task"><span id="gmTask"></span><div class="gm-tbar" id="gmTb"><i></i></div></div>'+
+  '<div class="gm-play" id="gmPlay"><canvas id="gmCv"></canvas>'+
+  '<div class="gm-ov gm-intro" id="gmIntro"><div class="big" id="gmBig"></div><h4 id="gmH"></h4><p id="gmP"></p><div class="tap">Tap to start</div></div>'+
+  '<div class="gm-ov gm-over" id="gmOver" hidden><h4 id="gmOT">Game over</h4><div class="sc" id="gmOS">0</div><p id="gmOB"></p><div class="gm-btns"><button class="pri" id="gmAgain">Play again</button><button id="gmNext">Another game</button></div></div>'+
+  '<div class="gm-ov gm-done" id="gmDone" hidden><div class="tick">✅</div><h4>All done!</h4><p>Your result is ready.</p></div></div></div>';
+  document.body.appendChild(root);
+  cv=$q('#gmCv');cx=cv.getContext('2d');
+  const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const xy=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+    if(state==='ready'){begin();}
+    if(state==='play'&&cur){const[x,y]=xy(e);cur.pointer(x,y,'down')}});
+  cv.addEventListener('pointermove',e=>{if(state==='play'&&cur){const[x,y]=xy(e);cur.pointer(x,y,'move')}});
+  $q('#gmX').onclick=close;$q('.gm-back').onclick=close;
+  $q('#gmShuf').onclick=()=>load();$q('#gmNext').onclick=()=>load();$q('#gmAgain').onclick=()=>load(lastIdx);
+  document.addEventListener('keydown',e=>{if(!root.classList.contains('open'))return;
+    if(e.key==='Escape'){e.stopPropagation();close();return}
+    if(state==='ready'&&(e.key===' '||e.key.startsWith('Arrow'))){e.preventDefault();begin()}
+    if(state==='play'&&cur&&cur.key){if(e.key===' '||e.key.startsWith('Arrow'))e.preventDefault();cur.key(e.key,true)}},true);
+  document.addEventListener('keyup',e=>{if(state==='play'&&cur&&cur.key)cur.key(e.key,false)});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+}
+const api={score(n){score=n;$q('#gmSc').textContent=n},
+  shake(){const p=$q('#gmPlay');if(reduceM)return;p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake')},
+  over(n,note){if(state!=='play')return;state='over';stop();score=n;api.shake();
+    const k=curCls.name;let nb='';if(n>(best[k]||0)){best[k]=n;saveBest();if(n>0)nb='🏆 New best!'}else nb='Best: '+(best[k]||0);
+    $q('#gmOS').textContent=n;$q('#gmOB').innerHTML=(note?note+'<br>':'')+(nb.startsWith('🏆')?'<span class="nb">'+nb+'</span>':nb);
+    setTimeout(()=>{if(state==='over')$q('#gmOver').hidden=false},450)}};
+
+function load(idx){
+  if(idx==null){do{idx=Math.random()*GAMES.length|0}while(idx===lastIdx&&GAMES.length>1)}
+  lastIdx=idx;stop();state='ready';score=0;
+  const probe=GAMES[idx](api);curCls=probe;cur=probe;
+  $q('#gmEm').textContent=probe.emoji;$q('#gmNm').textContent=probe.name;$q('#gmBig').textContent=probe.emoji;
+  $q('#gmH').textContent=probe.name;$q('#gmP').textContent=probe.hint;$q('#gmSc').textContent='0';
+  $q('#gmIntro').hidden=false;$q('#gmOver').hidden=true;$q('#gmDone').hidden=true;
+  frame(0,true);
+}
+function begin(){if(state!=='ready')return;state='play';$q('#gmIntro').hidden=true;last=performance.now();loop(last)}
+function frame(dt,drawOnly){if(!cur)return;if(!drawOnly)cur.update(dt);cx.save();cur.draw(cx);cx.restore()}
+function loop(now){if(state!=='play')return;const dt=Math.min(.05,(now-last)/1000);last=now;frame(dt);if(state==='play')raf=requestAnimationFrame(loop)}
+function stop(){cancelAnimationFrame(raf);raf=0}
+
+function syncTask(){if(!ctl)return;const t=ctl.getTask?ctl.getTask():null,tb=$q('#gmTb');
+  $q('#gmTask').textContent=(t&&t.text)||'Working on it…';
+  if(t&&typeof t.pct==='number'){tb.classList.remove('ind');tb.firstElementChild.style.width=Math.max(2,Math.min(100,t.pct))+'%'}else tb.classList.add('ind')}
+function open(c){if(!root)build();ctl=c;load();syncTask();clearInterval(poll);poll=setInterval(syncTask,300);
+  root.classList.add('open');document.documentElement.style.overflow='hidden'}
+function close(){if(!root)return;stop();state='idle';clearInterval(poll);root.classList.remove('open');document.documentElement.style.overflow='';cur=null}
+function finished(){ // task ended while playing
+  if(!root||!root.classList.contains('open'))return;stop();state='idle';
+  $q('#gmDone').hidden=false;setTimeout(close,1100)}
+
+/* attach a bouncing button to a processing area. hostEl = element that holds the button.
+   opts.getTask() -> {text, pct?}.  returns {show,hide,finish} */
+window.MiniGame={
+  attach(host,opts){
+    const w=document.createElement('div');w.className='gm-wrap';
+    w.innerHTML='<div class="gm-jump"><button type="button" class="gm-fab" aria-label="Play a mini-game while you wait"><span class="gi">'+ICO+'</span>Play while you wait</button></div><div class="gm-ground"></div>';
+    host.appendChild(w);const btn=w.querySelector('button');
+    const c={getTask:opts&&opts.getTask};
+    btn.onclick=()=>open(c);
+    return{show(){w.classList.add('show')},hide(){w.classList.remove('show');if(ctl===c)close()},
+      finish(){w.classList.remove('show');if(ctl===c)finished()}}
+  }};
+})();
+
+/* hook the mini-game button into the processing screens */
+(function(){
+  const cf=MiniGame.attach($('#cf-gm'),{getTask:()=>({text:($('#stageTxt')||{}).textContent,pct:parseFloat(($('#pct')||{}).textContent)||0})});
+  window.__gmView=v=>{if(v==='work')cf.show();else if(v==='done')cf.finish();else cf.hide()};
+  const barw=$('#bg-barwrap'),busy=$('#bg-busy'),box=$('#bg-result');
+  const bg=MiniGame.attach($('#bg-gm'),{getTask:()=>({text:busy.textContent})});
+  new MutationObserver(()=>{if(!barw.hidden)bg.show();else if(box&&!box.hidden)bg.finish();else bg.hide()}).observe(barw,{attributes:true,attributeFilter:['hidden']});
+})();
+
 /*ED-JS-START*/
 /* ===== Tool: Mini Editor (CapCut-style, runs fully in the browser) ===== */
 (function(){
@@ -5104,7 +5368,7 @@ window.__edDebug=()=>({RT,P,playhead,GEO,AC,playing});
 /* ===== Clip Finder flow ===== */
 const finder=$('#finder');
 const views=['pick','chosen','work','done'];
-function show(v){views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v))}
+function show(v){views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));if(window.__gmView)window.__gmView(v)}
 let file=null,objURL=null,cancelled=false;
 
 function openFinder(){
