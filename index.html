@@ -407,6 +407,16 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin-top:44px}
 .cr-link:hover{transform:translateY(-2px);text-shadow:0 0 22px #19b5ffcc}
 .cr-link:hover::after{transform:scaleX(1)}
 .cr-note{font-size:13px!important;margin-top:8px!important}
+
+/* maintenance notice */
+.maint{display:flex;align-items:center;gap:12px;margin:10px auto 0;max-width:640px;padding:12px 16px;border-radius:16px;background:linear-gradient(#0d1024,#0d1024) padding-box,linear-gradient(90deg,#ffd23b,#ff8a3b,#ff3b5c) border-box;border:2px solid transparent;box-shadow:0 0 22px #ff8a3b33;font-size:13.5px;line-height:1.45;color:#cfd3f2;animation:maintin .6s cubic-bezier(.2,1.3,.3,1) both}
+.maint[hidden]{display:none}
+.maint b{display:block;color:#fff;font-size:14.5px;margin-bottom:2px}
+.maint .mi{font-size:26px;animation:maintwob 2.4s ease-in-out infinite;display:inline-block}
+.maint.in{margin:0 0 16px}
+@keyframes maintin{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes maintwob{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(14deg)}}
+@media (prefers-reduced-motion:reduce){.maint,.maint .mi{animation:none}}
 /*ED-CSS-START*/
 /* ================= Mini Editor ================= */
 #tp-editor{overflow:hidden;display:flex;flex-direction:column;background:#06070d;--edh:#0a0c18;--edl:#161a30;--acc:var(--blue)}
@@ -625,6 +635,7 @@ html.lite .tool{transition:none}
       <a class="sub" id="subBtn" href="#" target="_blank" rel="noopener" hidden>Subscribe</a>
     </div>
   </header>
+  <div class="maint" id="maint" role="status" hidden><span class="mi">🛠️</span><div><b>Server update in progress</b><span id="maintTxt"></span></div></div>
 
   <section class="intro">
     <div id="introInner"><div id="tilt">
@@ -923,6 +934,7 @@ html.lite .tool{transition:none}
   <div class="stage">
 
     <div class="view on" id="v-pick">
+      <div class="maint in" id="maintCf" role="status" hidden><span class="mi">🛠️</span><div><b>Clip Finder is resting for a bit</b><span id="maintTxt2"></span></div></div>
       <label class="drop" id="drop">
         <span class="big">📲</span>
         <b>Select your edit from your phone</b>
@@ -2862,7 +2874,9 @@ const CONFIG = {
   githubProfile: "https://github.com/raihan-dev404",
   githubRepo: "https://github.com/raihan-dev404/ramboss_website_editor",
   sourceUrl: "https://github.com/raihan-dev404/ramboss_website_editor",       // link to this site's public GitHub repo (shown as "Source code", needed for the AGPL background-removal library)
-  maxMB: 300
+  maxMB: 300,
+  maintenance: true,   // true = show the "server is moving" message and pause Clip Finder. Set to false when the new server is ready
+  maintenanceMsg: "Clip Finder is taking a short break because I am moving my server to a bigger drive. All the other tools still work. It will be back soon!"
 };
 /* ================================== */
 
@@ -3766,6 +3780,15 @@ window.MiniGame={
   new MutationObserver(()=>{if(!barw.hidden)bg.show();else if(box&&!box.hidden)bg.finish();else bg.hide()}).observe(barw,{attributes:true,attributeFilter:['hidden']});
 })();
 
+
+/* maintenance mode */
+(function(){
+  if(!CONFIG.maintenance)return;
+  ['#maint','#maintCf'].forEach(i=>{$(i).hidden=false});
+  $('#maintTxt').textContent=CONFIG.maintenanceMsg;$('#maintTxt2').textContent=CONFIG.maintenanceMsg;
+  const f=$('#file'),d=$('#drop');
+  if(f){f.disabled=true}if(d){d.style.opacity='.45';d.style.pointerEvents='none'}
+})();
 /*ED-JS-START*/
 /* ===== Tool: Mini Editor (CapCut-style, runs fully in the browser) ===== */
 (function(){
